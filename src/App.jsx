@@ -42,7 +42,10 @@ export default function App() {
             <Route path="*" element={<HomePage />} />
           </Routes>
         </main>
-        <Footer onOpenGiftCard={() => setGiftModalOpen(true)} />
+        <Footer
+          onOpenGiftCard={() => setGiftModalOpen(true)}
+          isModalOpen={giftModalOpen}
+        />
         <GiftCardModal
           isOpen={giftModalOpen}
           onClose={() => setGiftModalOpen(false)}

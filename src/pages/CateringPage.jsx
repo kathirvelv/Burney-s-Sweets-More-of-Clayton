@@ -25,7 +25,10 @@ function getUpcomingPickupDates(count = 14) {
   while (dates.length < count) {
     const day = cursor.getDay(); // 0 = Sun, 1 = Mon, 2..5 = Tue..Fri, 6 = Sat
     if (day !== 0 && day !== 1) {
-      const iso = cursor.toISOString().split("T")[0];
+      const year = cursor.getFullYear();
+      const month = String(cursor.getMonth() + 1).padStart(2, "0");
+      const dateNum = String(cursor.getDate()).padStart(2, "0");
+      const iso = `${year}-${month}-${dateNum}`;
       const formatted = cursor.toLocaleDateString("en-US", {
         weekday: "long",
         month: "short",

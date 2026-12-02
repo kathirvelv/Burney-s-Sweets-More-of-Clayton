@@ -67,7 +67,16 @@ export default function HomePage() {
                     Chocolate · Strawberry Cream Cheese · Bavarian Cream · Apple
                   </div>
                 </div>
-                <span className="eyebrow" style={{ background: "rgba(243,210,153,0.16)", color: "#F3D299", borderColor: "rgba(243,210,153,0.35)" }}>
+                <span
+                  className="eyebrow"
+                  style={{
+                    background: "rgba(243,210,153,0.16)",
+                    color: "#F3D299",
+                    borderColor: "rgba(243,210,153,0.35)",
+                    whiteSpace: "nowrap",
+                    flexShrink: 0,
+                  }}
+                >
                   Clayton, NC
                 </span>
               </div>
@@ -92,7 +101,7 @@ export default function HomePage() {
             {CROISSANT_FLAVORS.map((flavor) => (
               <article key={flavor.id} className="flavor-card">
                 <div className="flavor-media">
-                  <img src={flavor.image} alt={flavor.imageAlt} loading="lazy" />
+                  <img src={flavor.image} alt={flavor.imageAlt} />
                   <span
                     className="flavor-badge"
                     style={{ backgroundColor: flavor.accent }}
@@ -143,7 +152,7 @@ export default function HomePage() {
                 Celebration Pastry Platter online and let our Clayton bakers handle the rest.
               </p>
               <Link to="/catering" className="btn btn-primary">
-                <span>Explore Catering Boxes &amp; Pre-Orders</span>
+                <span>Explore Catering &amp; Pre-Orders</span>
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </div>
@@ -152,7 +161,6 @@ export default function HomePage() {
               <img
                 src="/images/catering-platter.jpg"
                 alt="Assorted Burney's stuffed croissants prepared for office catering and celebrations"
-                loading="lazy"
               />
             </div>
           </div>

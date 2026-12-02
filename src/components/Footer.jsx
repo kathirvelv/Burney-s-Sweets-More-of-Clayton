@@ -39,7 +39,7 @@ function getClaytonOpenStatus() {
   }
 }
 
-export default function Footer({ onOpenGiftCard }) {
+export default function Footer({ onOpenGiftCard, isModalOpen = false }) {
   const status = useMemo(() => getClaytonOpenStatus(), []);
 
   return (
@@ -117,6 +117,7 @@ export default function Footer({ onOpenGiftCard }) {
                 src={BAKERY_INFO.mapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
+                style={isModalOpen ? { visibility: "hidden" } : undefined}
               />
               <div className="map-card-footer">
                 <span>{BAKERY_INFO.address}</span>
