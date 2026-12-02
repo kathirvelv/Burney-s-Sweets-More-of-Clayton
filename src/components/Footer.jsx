@@ -112,13 +112,27 @@ export default function Footer({ onOpenGiftCard, isModalOpen = false }) {
           <div className="footer-map-col">
             <h3 className="footer-col-title">Find Us in Downtown Clayton</h3>
             <div className="map-card">
-              <iframe
-                title="Map of Burney's Sweets & More at 312 E Main St, Clayton, NC"
-                src={BAKERY_INFO.mapsEmbedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                style={isModalOpen ? { visibility: "hidden" } : undefined}
-              />
+              {isModalOpen ? (
+                <div
+                  style={{
+                    height: 220,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "rgba(253, 247, 239, 0.72)",
+                    fontSize: "0.88rem",
+                  }}
+                >
+                  {BAKERY_INFO.address}
+                </div>
+              ) : (
+                <iframe
+                  title="Map of Burney's Sweets & More at 312 E Main St, Clayton, NC"
+                  src={BAKERY_INFO.mapsEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              )}
               <div className="map-card-footer">
                 <span>{BAKERY_INFO.address}</span>
                 <a
